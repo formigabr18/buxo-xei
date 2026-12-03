@@ -741,8 +741,8 @@ h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
 <script>
 let cart = JSON.parse(localStorage.getItem('buxoCart') || '[]');
 let halfPizza = null;
-let discount = parseInt(localStorage.getItem('buxoDiscount') || '0');
-let appliedCoupon = localStorage.getItem('buxoCoupon') || '';
+let discount = 0;                    // não restaura mais do localStorage
+let appliedCoupon = '';              // só é preenchido quando o cliente aplicar
 
 const validCoupons = {
     "GEN05": true,
@@ -751,8 +751,7 @@ const validCoupons = {
 
 function saveCart() {
     localStorage.setItem('buxoCart', JSON.stringify(cart));
-    localStorage.setItem('buxoDiscount', discount);
-    localStorage.setItem('buxoCoupon', appliedCoupon);
+    // não salvamos mais discount nem coupon
 }
 
 function showToast(message) {
@@ -955,9 +954,9 @@ function removeFromCart(i) {
 }
 
 function recalculateDiscount() {
+    // Só recalcula se o cliente já tiver aplicado um cupom válido nesta sessão
     if (!appliedCoupon || !validCoupons[appliedCoupon]) {
         discount = 0;
-        saveCart();
         updateCart();
         return;
     }
@@ -972,12 +971,16 @@ function recalculateDiscount() {
         discount = 0;
     }
 
-    saveCart();
     updateCart();
 }
 
 function applyCoupon() {
     const code = document.getElementById("coupon-code").value.trim().toUpperCase();
+
+    if (!code) {
+        showToast("Digite um cupom");
+        return;
+    }
 
     if (validCoupons[code]) {
         appliedCoupon = code;
@@ -991,7 +994,7 @@ function applyCoupon() {
             showToast(`Cupom ${code} aplicado! Desconto de 5%`);
         } else {
             discount = 0;
-            showToast("Adicione pelo menos 1 pizza para usar o cupom");
+            showToast("Adicione pelo menos 1 item para usar o cupom");
         }
     } else {
         appliedCoupon = '';
@@ -999,7 +1002,6 @@ function applyCoupon() {
         showToast("Cupom inválido ou expirado");
     }
 
-    saveCart();
     updateCart();
 }
 
@@ -1056,6 +1058,7 @@ ${payment}
     cart = [];
     discount = 0;
     appliedCoupon = '';
+    document.getElementById("coupon-code").value = '';
     saveCart();
     updateCart();
     toggleCart();
