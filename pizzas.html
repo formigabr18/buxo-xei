@@ -930,13 +930,20 @@ function updateCart() {
     const valorFinal = subtotal - valorDesconto;
 
     totalEl.textContent = `Subtotal: R$ ${subtotal.toFixed(2)}`;
-    totalFinalEl.textContent = `Total com desconto: R$ ${valorFinal.toFixed(2)}`;
 
     if (discount > 0) {
         discountInfoEl.style.display = "block";
-        discountInfoEl.textContent = `Desconto aplicado: \( {discount}% (-R \) ${valorDesconto.toFixed(2)})`;
+        discountInfoEl.innerHTML = `
+            <div style="background: rgba(37, 211, 102, 0.15); padding: 10px 14px; border-radius: 10px; margin: 10px 0; border-left: 4px solid #25D366;">
+                <strong style="color: #25D366;">Desconto aplicado: ${discount}%</strong><br>
+                Você economizou: <strong>R$ ${valorDesconto.toFixed(2)}</strong>
+            </div>
+        `;
+        totalFinalEl.style.display = "block";
+        totalFinalEl.innerHTML = `Total com desconto: <strong style="color:#ffc107">R$ ${valorFinal.toFixed(2)}</strong>`;
     } else {
         discountInfoEl.style.display = "none";
+        totalFinalEl.style.display = "none";
     }
 }
 
