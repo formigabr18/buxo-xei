@@ -741,8 +741,8 @@ h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
 <script>
 let cart = JSON.parse(localStorage.getItem('buxoCart') || '[]');
 let halfPizza = null;
-let discount = 0;                    // não restaura mais do localStorage
-let appliedCoupon = '';              // só é preenchido quando o cliente aplicar
+let discount = 0;
+let appliedCoupon = '';
 
 const validCoupons = {
     "GEN05": true,
@@ -751,7 +751,6 @@ const validCoupons = {
 
 function saveCart() {
     localStorage.setItem('buxoCart', JSON.stringify(cart));
-    // não salvamos mais discount nem coupon
 }
 
 function showToast(message) {
@@ -954,7 +953,6 @@ function removeFromCart(i) {
 }
 
 function recalculateDiscount() {
-    // Só recalcula se o cliente já tiver aplicado um cupom válido nesta sessão
     if (!appliedCoupon || !validCoupons[appliedCoupon]) {
         discount = 0;
         updateCart();
@@ -1022,38 +1020,33 @@ function checkout() {
     const valorDesconto = subtotal * (discount / 100);
     const valorFinal = subtotal - valorDesconto;
 
-    let message = `*PEDIDO - BUXO XÊI* 🍕
-
-*CLIENTE*
-Nome: ${name}
-
-*ENDEREÇO DE ENTREGA*
-${address}
-
-*PAGAMENTO*
-${payment}
-
-*PEDIDO:*
-
-`;
+    let message = `*PEDIDO - BUXO XÊI* 🍕\n\n`;
+    message += `*CLIENTE*\nNome: ${name}\n\n`;
+    message += `*ENDEREÇO DE ENTREGA*\n${address}\n\n`;
+    message += `*PAGAMENTO*\n${payment}\n\n`;
+    message += `*PEDIDO:*\n\n`;
 
     cart.forEach(item => {
-        message += `${item.name} - ${item.size} ${item.type === 'metade' ? '(Metade)' : ''}\n`;
-        if (item.borda) message += `Borda: ${item.borda}\n`;
-        if (item.obs) message += `Obs: ${item.obs}\n`;
-        message += `Valor: R$ ${item.price.toFixed(2)}\n\n`;
+        message += `• ${item.name} - ${item.size}`;
+        if (item.type === 'metade') message += ` (Metade)`;
+        message += `\n`;
+        if (item.borda) message += `  Borda: ${item.borda}\n`;
+        if (item.obs) message += `  Obs: ${item.obs}\n`;
+        message += `  Valor: R$ ${item.price.toFixed(2)}\n\n`;
     });
 
     message += `*Subtotal: R$ ${subtotal.toFixed(2)}*\n`;
 
     if (discount > 0) {
-        message += `*Desconto: -R$ \( {valorDesconto.toFixed(2)} ( \){discount}%)*\n`;
+        message += `*Desconto (\( {discount}%): -R \) ${valorDesconto.toFixed(2)}*\n`;
     }
 
     message += `*Total a pagar: R$ ${valorFinal.toFixed(2)}*`;
 
     const phone = "558496955210";
-    window.open(`https://wa.me/\( {phone}?text= \){encodeURIComponent(message)}`, '_blank');
+    const url = `https://api.whatsapp.com/send?phone=\( {phone}&text= \){encodeURIComponent(message)}`;
+
+    window.open(url, '_blank');
 
     cart = [];
     discount = 0;
