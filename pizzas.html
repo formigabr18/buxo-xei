@@ -1020,34 +1020,49 @@ function checkout() {
     const valorDesconto = subtotal * (discount / 100);
     const valorFinal = subtotal - valorDesconto;
 
-    let message = `*PEDIDO - BUXO XÊI* 🍕\n\n`;
-    message += `*CLIENTE*\nNome: ${name}\n\n`;
-    message += `*ENDEREÇO DE ENTREGA*\n${address}\n\n`;
-    message += `*PAGAMENTO*\n${payment}\n\n`;
-    message += `*PEDIDO:*\n\n`;
+    // Monta a mensagem de forma mais segura
+    let linhas = [];
+    linhas.push("*PEDIDO - BUXO XÊI*");
+    linhas.push("");
+    linhas.push("*CLIENTE*");
+    linhas.push("Nome: " + name);
+    linhas.push("");
+    linhas.push("*ENDEREÇO DE ENTREGA*");
+    linhas.push(address);
+    linhas.push("");
+    linhas.push("*PAGAMENTO*");
+    linhas.push(payment);
+    linhas.push("");
+    linhas.push("*PEDIDO:*");
+    linhas.push("");
 
     cart.forEach(item => {
-        message += `• ${item.name} - ${item.size}`;
-        if (item.type === 'metade') message += ` (Metade)`;
-        message += `\n`;
-        if (item.borda) message += `  Borda: ${item.borda}\n`;
-        if (item.obs) message += `  Obs: ${item.obs}\n`;
-        message += `  Valor: R$ ${item.price.toFixed(2)}\n\n`;
+        let itemLinha = "• " + item.name + " - " + item.size;
+        if (item.type === 'metade') itemLinha += " (Metade)";
+        linhas.push(itemLinha);
+
+        if (item.borda) linhas.push("  Borda: " + item.borda);
+        if (item.obs) linhas.push("  Obs: " + item.obs);
+        linhas.push("  Valor: R$ " + item.price.toFixed(2));
+        linhas.push("");
     });
 
-    message += `*Subtotal: R$ ${subtotal.toFixed(2)}*\n`;
+    linhas.push("*Subtotal: R$ " + subtotal.toFixed(2) + "*");
 
     if (discount > 0) {
-        message += `*Desconto (\( {discount}%): -R \) ${valorDesconto.toFixed(2)}*\n`;
+        linhas.push("*Desconto (" + discount + "%): -R$ " + valorDesconto.toFixed(2) + "*");
     }
 
-    message += `*Total a pagar: R$ ${valorFinal.toFixed(2)}*`;
+    linhas.push("*Total a pagar: R$ " + valorFinal.toFixed(2) + "*");
+
+    const message = linhas.join("\n");
 
     const phone = "558496955210";
-    const url = `https://api.whatsapp.com/send?phone=\( {phone}&text= \){encodeURIComponent(message)}`;
+    const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
 
-    window.open(url, '_blank');
+    window.open(url, "_blank");
 
+    // Limpa o carrinho
     cart = [];
     discount = 0;
     appliedCoupon = '';
