@@ -455,7 +455,7 @@ h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
     <p class="desc">Molho de tomate, cebola, tomate, muçarela, frango desfiado, catupiry e oregano</p>
     <div class="sizes">
         <div class="size" data-size="Mini" data-price="12">Mini - R$12</div>
-        <div class="size" data-size="P" data-size="P" data-price="27">P - R$27</div>
+        <div class="size" data-size="P" data-price="27">P - R$27</div>
         <div class="size" data-size="M" data-price="32">M - R$32</div>
         <div class="size" data-size="G" data-price="38">G - R$38</div>
     </div>
@@ -545,7 +545,6 @@ h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
     <div class="action-buttons"><button class="add-btn">Adicionar Inteira</button><button class="half-btn">Metade</button></div>
 </div>
 
-<!-- NOVA PIZZA CALABRESA PRO -->
 <div class="menu-item" data-name="Calabresa Pro">
     <div class="menu-header"><div class="icon">🍕</div><h3>Calabresa Pro</h3></div>
     <p class="desc">Calabresa, molho barbecue, queijo, pimentão, cebola, tomate e molho de pizza</p>
@@ -772,9 +771,6 @@ document.querySelectorAll('.menu-item').forEach(item => {
     if (!tamanhoG) return;
 
     const precoG = parseFloat(tamanhoG.dataset.price);
-
-    // Pizzas com G de R$ 38 recebem GG de R$ 50.
-    // Pizzas com G de R$ 40 recebem GG de R$ 55.
     const precoGG = precoG === 38 ? 50 : 55;
 
     const tamanhoGG = document.createElement('div');
@@ -797,7 +793,7 @@ document.querySelectorAll('.menu-item').forEach(item => {
             size.classList.add('selected');
 
             bordas.forEach(borda => {
-                if (borda.textContent.includes('Borda de Chocolate') || (borda.dataset.preco !== undefined && borda.textContent.includes('Chocolate'))) {
+                if (borda.textContent.includes('Chocolate')) {
                     let precoBorda = 7;
                     if (size.dataset.size === 'GG') precoBorda = 10;
                     else if (size.dataset.size === 'Mini') precoBorda = 3;
@@ -816,37 +812,39 @@ document.querySelectorAll('.menu-item').forEach(item => {
         });
     });
 
-    item.querySelector('.add-btn').addEventListener('click', () => {
-        const selectedSize = item.querySelector('.size.selected');
-        const selectedBorda = item.querySelector('.borda.selected');
+    const addBtn = item.querySelector('.add-btn');
+    if (addBtn) {
+        addBtn.addEventListener('click', () => {
+            const selectedSize = item.querySelector('.size.selected');
+            const selectedBorda = item.querySelector('.borda.selected');
 
-        if (!selectedSize) return alert("Selecione um tamanho!");
+            if (!selectedSize) return alert("Selecione um tamanho!");
 
-        const name = item.querySelector('h3').textContent;
-        const size = selectedSize.dataset.size;
-        const price = parseFloat(selectedSize.dataset.price);
-        const bordaNome = selectedBorda ? selectedBorda.textContent : "Sem borda";
-        const bordaValor = selectedBorda ? parseFloat(selectedBorda.dataset.preco) : 0;
-        const totalItem = price + bordaValor;
-        const obs = item.querySelector('.obs').value.trim();
+            const name = item.dataset.name;
+            const size = selectedSize.dataset.size;
+            const price = parseFloat(selectedSize.dataset.price);
+            const bordaNome = selectedBorda ? selectedBorda.textContent : "Sem borda";
+            const bordaValor = selectedBorda ? parseFloat(selectedBorda.dataset.preco) : 0;
+            const totalItem = price + bordaValor;
+            const obs = item.querySelector('.obs') ? item.querySelector('.obs').value.trim() : '';
 
-        cart.push({
-            name,
-            size,
-            price: totalItem,
-            borda: bordaNome,
-            obs,
-            type: 'inteira'
+            cart.push({
+                name,
+                size,
+                price: totalItem,
+                borda: bordaNome,
+                obs,
+                type: 'inteira'
+            });
+
+            showToast(`\( {name} ( \){size}) adicionado ao carrinho`);
+            saveCart();
+            updateCart();
+            recalculateDiscount();
         });
-
-        showToast(`\( {name} ( \){size}) adicionado ao carrinho`);
-        saveCart();
-        updateCart();
-        recalculateDiscount();
-    });
+    }
 
     const halfButton = item.querySelector('.half-btn');
-
     if (halfButton) {
         halfButton.addEventListener('click', () => {
             const selectedSize = item.querySelector('.size.selected');
@@ -854,13 +852,13 @@ document.querySelectorAll('.menu-item').forEach(item => {
 
             if (!selectedSize) return alert("Selecione um tamanho!");
 
-            const name = item.querySelector('h3').textContent;
+            const name = item.dataset.name;
             const size = selectedSize.dataset.size;
             const price = parseFloat(selectedSize.dataset.price);
             const bordaNome = selectedBorda ? selectedBorda.textContent : "Sem borda";
             const bordaValor = selectedBorda ? parseFloat(selectedBorda.dataset.preco) : 0;
             const totalItem = price + bordaValor;
-            const obs = item.querySelector('.obs').value.trim();
+            const obs = item.querySelector('.obs') ? item.querySelector('.obs').value.trim() : '';
 
             if (!halfPizza) {
                 halfPizza = { name, size, price: totalItem, borda: bordaNome, obs };
@@ -919,7 +917,6 @@ function updateCart() {
         div.innerHTML = `
             <strong>${item.name} - ${item.size} ${item.type === 'metade' ? '(Metade)' : ''}</strong><br>
             ${item.borda ? `Borda: ${item.borda}<br>` : ''}
-            ${item.extra ? `Extra: ${item.extra}<br>` : ''}
             ${item.obs ? `Obs: ${item.obs}<br>` : ''}
             <strong>R$ ${item.price.toFixed(2)}</strong>
             <button onclick="removeFromCart(${i})" style="float:right;background:red;color:white;border:none;padding:5px 10px;border-radius:8px;">Remover</button>
@@ -958,11 +955,11 @@ function recalculateDiscount() {
         return;
     }
 
-    const quantidadePizzas = cart.length;
+    const quantidade = cart.length;
 
-    if (quantidadePizzas >= 2) {
+    if (quantidade >= 2) {
         discount = 10;
-    } else if (quantidadePizzas === 1) {
+    } else if (quantidade === 1) {
         discount = 5;
     } else {
         discount = 0;
@@ -977,13 +974,12 @@ function applyCoupon() {
 
     if (validCoupons[code]) {
         appliedCoupon = code;
+        const quantidade = cart.length;
 
-        const quantidadePizzas = cart.length;
-
-        if (quantidadePizzas >= 2) {
+        if (quantidade >= 2) {
             discount = 10;
             showToast(`Cupom ${code} aplicado! Desconto de 10%`);
-        } else if (quantidadePizzas === 1) {
+        } else if (quantidade === 1) {
             discount = 5;
             showToast(`Cupom ${code} aplicado! Desconto de 5%`);
         } else {
@@ -1035,7 +1031,6 @@ ${payment}
     cart.forEach(item => {
         message += `${item.name} - ${item.size} ${item.type === 'metade' ? '(Metade)' : ''}\n`;
         if (item.borda) message += `Borda: ${item.borda}\n`;
-        if (item.extra) message += `Extra: ${item.extra}\n`;
         if (item.obs) message += `Obs: ${item.obs}\n`;
         message += `Valor: R$ ${item.price.toFixed(2)}\n\n`;
     });
@@ -1076,7 +1071,6 @@ for (let i = 0; i < totalSlides; i++) {
 
 function updateCarousel() {
     track.style.transform = `translateX(-${currentSlide * 100}%)`;
-
     document.querySelectorAll('.dot').forEach((dot, i) => {
         dot.classList.toggle('active', i === currentSlide);
     });
