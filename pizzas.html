@@ -455,7 +455,7 @@ h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
     <p class="desc">Molho de tomate, cebola, tomate, muçarela, frango desfiado, catupiry e oregano</p>
     <div class="sizes">
         <div class="size" data-size="Mini" data-price="12">Mini - R$12</div>
-        <div class="size" data-size="P" data-price="27">P - R$27</div>
+        <div class="size" data-size="P" data-size="P" data-price="27">P - R$27</div>
         <div class="size" data-size="M" data-price="32">M - R$32</div>
         <div class="size" data-size="G" data-price="38">G - R$38</div>
     </div>
@@ -743,15 +743,17 @@ h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
 let cart = JSON.parse(localStorage.getItem('buxoCart') || '[]');
 let halfPizza = null;
 let discount = parseInt(localStorage.getItem('buxoDiscount') || '0');
+let appliedCoupon = localStorage.getItem('buxoCoupon') || '';
 
 const validCoupons = {
-    "KAR5": 5,
-    "GEN5": 5
+    "GEN05": true,
+    "KAR05": true
 };
 
 function saveCart() {
     localStorage.setItem('buxoCart', JSON.stringify(cart));
     localStorage.setItem('buxoDiscount', discount);
+    localStorage.setItem('buxoCoupon', appliedCoupon);
 }
 
 function showToast(message) {
@@ -837,9 +839,10 @@ document.querySelectorAll('.menu-item').forEach(item => {
             type: 'inteira'
         });
 
-        showToast(`${name} (${size}) adicionado ao carrinho`);
+        showToast(`\( {name} ( \){size}) adicionado ao carrinho`);
         saveCart();
         updateCart();
+        recalculateDiscount();
     });
 
     const halfButton = item.querySelector('.half-btn');
@@ -886,6 +889,7 @@ document.querySelectorAll('.menu-item').forEach(item => {
                 halfPizza = null;
                 saveCart();
                 updateCart();
+                recalculateDiscount();
             }
         });
     }
@@ -933,7 +937,7 @@ function updateCart() {
 
     if (discount > 0) {
         discountInfoEl.style.display = "block";
-        discountInfoEl.textContent = `Desconto aplicado: ${discount}% (-R$ ${valorDesconto.toFixed(2)})`;
+        discountInfoEl.textContent = `Desconto aplicado: \( {discount}% (-R \) ${valorDesconto.toFixed(2)})`;
     } else {
         discountInfoEl.style.display = "none";
     }
@@ -943,15 +947,51 @@ function removeFromCart(i) {
     cart.splice(i, 1);
     saveCart();
     updateCart();
+    recalculateDiscount();
+}
+
+function recalculateDiscount() {
+    if (!appliedCoupon || !validCoupons[appliedCoupon]) {
+        discount = 0;
+        saveCart();
+        updateCart();
+        return;
+    }
+
+    const quantidadePizzas = cart.length;
+
+    if (quantidadePizzas >= 2) {
+        discount = 10;
+    } else if (quantidadePizzas === 1) {
+        discount = 5;
+    } else {
+        discount = 0;
+    }
+
+    saveCart();
+    updateCart();
 }
 
 function applyCoupon() {
     const code = document.getElementById("coupon-code").value.trim().toUpperCase();
 
-    if (validCoupons.hasOwnProperty(code)) {
-        discount = validCoupons[code];
-        showToast(`Cupom aplicado! Desconto de ${discount}%`);
+    if (validCoupons[code]) {
+        appliedCoupon = code;
+
+        const quantidadePizzas = cart.length;
+
+        if (quantidadePizzas >= 2) {
+            discount = 10;
+            showToast(`Cupom ${code} aplicado! Desconto de 10%`);
+        } else if (quantidadePizzas === 1) {
+            discount = 5;
+            showToast(`Cupom ${code} aplicado! Desconto de 5%`);
+        } else {
+            discount = 0;
+            showToast("Adicione pelo menos 1 pizza para usar o cupom");
+        }
     } else {
+        appliedCoupon = '';
         discount = 0;
         showToast("Cupom inválido ou expirado");
     }
@@ -1003,16 +1043,17 @@ ${payment}
     message += `*Subtotal: R$ ${subtotal.toFixed(2)}*\n`;
 
     if (discount > 0) {
-        message += `*Desconto: -R$ ${valorDesconto.toFixed(2)} (${discount}%)*\n`;
+        message += `*Desconto: -R$ \( {valorDesconto.toFixed(2)} ( \){discount}%)*\n`;
     }
 
     message += `*Total a pagar: R$ ${valorFinal.toFixed(2)}*`;
 
     const phone = "558496955210";
-    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+    window.open(`https://wa.me/\( {phone}?text= \){encodeURIComponent(message)}`, '_blank');
 
     cart = [];
     discount = 0;
+    appliedCoupon = '';
     saveCart();
     updateCart();
     toggleCart();
