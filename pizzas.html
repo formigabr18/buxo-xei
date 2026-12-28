@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -846,7 +847,7 @@ document.querySelectorAll('.menu-item').forEach(item => {
                 type: 'inteira'
             });
 
-            showToast(`\( {name} ( \){size}) adicionado ao carrinho`);
+            showToast(`${name} (${size}) adicionado ao carrinho`);
             saveCart();
             updateCart();
             recalculateDiscount();
@@ -1068,7 +1069,7 @@ function checkout() {
 
     const message = linhas.join("\n");
 
-    const phone = "558496955210";
+    const phone = "5584996273784";
     const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
 
     window.open(url, "_blank");
