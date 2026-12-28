@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -543,7 +542,7 @@ const CHAVE_DESCONTO = "buxoDiscount";
 let carrinho = JSON.parse(localStorage.getItem(CHAVE_CARRINHO) || "[]");
 let descontoAtivo = Number(localStorage.getItem(CHAVE_DESCONTO) || 0);
 
-const telefoneWhatsApp = "558496955210";
+const telefoneWhatsApp = "5584996273784";
 
 function dinheiro(valor) {
     return valor.toLocaleString("pt-BR", {
@@ -765,7 +764,7 @@ function finalizarPedido() {
 
     mensagem += "\nAguardo a confirmação do pedido!";
 
-    const url = `https://wa.me/${telefoneWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+    const url = `https://wa.me/\( {telefoneWhatsApp}?text= \){encodeURIComponent(mensagem)}`;
 
     window.open(url, "_blank");
 }
