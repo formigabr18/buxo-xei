@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -619,7 +618,7 @@
 
             if (discount > 0) {
                 discountInfoEl.style.display = "block";
-                discountInfoEl.textContent = `Desconto aplicado: ${discount}% (-R$ ${valorDesconto.toFixed(2)})`;
+                discountInfoEl.textContent = `Desconto aplicado: \( {discount}% (-R \) ${valorDesconto.toFixed(2)})`;
             } else {
                 discountInfoEl.style.display = "none";
             }
@@ -678,13 +677,13 @@
             message += `*Subtotal: R$ ${subtotal.toFixed(2)}*\n`;
 
             if (discount > 0) {
-                message += `*Desconto: -R$ ${valorDesconto.toFixed(2)} (${discount}%)*\n`;
+                message += `*Desconto: -R$ \( {valorDesconto.toFixed(2)} ( \){discount}%)*\n`;
             }
 
             message += `*Total a pagar: R$ ${valorFinal.toFixed(2)}*`;
 
-            const phone = "558496955210";
-            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+            const phone = "5584996273784";
+            window.open(`https://wa.me/\( {phone}?text= \){encodeURIComponent(message)}`, '_blank');
 
             cart = [];
             discount = 0;
