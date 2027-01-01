@@ -221,84 +221,7 @@ h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
     margin: 15px 0; color: var(--accent-hover);
 }
 
-/* CARROSSEL */
-.carousel-section {
-    margin-bottom: 40px; padding: 0 !important;
-    background: transparent !important;
-    border: none !important; box-shadow: none !important;
-}
-.carousel-wrapper {
-    position: relative; max-width: 950px;
-    margin: 0 auto; overflow: hidden;
-    border-radius: 28px;
-    background: linear-gradient(135deg, #2b0000, #1a0000);
-    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
-}
-.carousel-track { display: flex; transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1); }
-.carousel-slide {
-    min-width: 100%; padding: 50px 40px;
-    text-align: center; position: relative;
-    background: linear-gradient(145deg, rgba(255,107,0,0.15), rgba(255,193,7,0.08));
-}
-.carousel-slide::before {
-    content: ''; position: absolute; inset: 0;
-    background: radial-gradient(circle at top right, rgba(255,193,7,0.25), transparent 60%);
-    pointer-events: none;
-}
-.promo-badge {
-    display: inline-block;
-    background: linear-gradient(135deg, #ff6b00, #ff4500);
-    color: white; font-size: 0.85rem;
-    font-weight: 700; padding: 6px 18px;
-    border-radius: 50px; margin-bottom: 18px;
-    letter-spacing: 1px; text-transform: uppercase;
-}
-.promo-icon { font-size: 4.5rem; margin-bottom: 15px; display: block; }
-.carousel-slide h3 {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 2.1rem; color: #fff;
-    margin-bottom: 12px;
-}
-.carousel-slide p {
-    color: #ffcc99; font-size: 1.15rem;
-    line-height: 1.5; max-width: 480px;
-    margin: 0 auto 22px;
-}
-.promo-price {
-    display: inline-block;
-    background: linear-gradient(135deg, #ffc107, #ff6b00);
-    color: #1a0000; font-weight: 900;
-    font-size: 1.6rem; padding: 14px 32px;
-    border-radius: 50px;
-}
-.carousel-btn {
-    position: absolute; top: 50%;
-    transform: translateY(-50%);
-    width: 52px; height: 52px;
-    background: rgba(0,0,0,0.6);
-    border: 2px solid #ffc107; color: white;
-    border-radius: 50%; font-size: 1.4rem;
-    cursor: pointer; z-index: 10;
-}
-.carousel-btn.prev { left: 18px; }
-.carousel-btn.next { right: 18px; }
-.carousel-dots {
-    display: flex; justify-content: center;
-    gap: 12px; padding: 20px 0 25px;
-}
-.dot {
-    width: 14px; height: 14px; border-radius: 50%;
-    background: rgba(255,255,255,0.3);
-    cursor: pointer; border: 2px solid transparent;
-}
-.dot.active { background: #ffc107; border-color: #fff; }
-
 @media (max-width: 600px) {
-    .carousel-slide { padding: 40px 55px; }
-    .carousel-slide h3 { font-size: 1.6rem; }
-    .promo-icon { font-size: 3.5rem; }
-    .promo-price { font-size: 1.3rem; padding: 12px 24px; }
-    .carousel-btn { width: 42px; height: 42px; font-size: 1.15rem; }
     .action-buttons { flex-direction: column; }
 }
 </style>
@@ -318,38 +241,9 @@ h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
 
     <div class="nav-tabs">
         <a href="pizzas.html" class="nav-tab active">🍕 Pizzas</a>
-        <a href="bolos.html" class="nav-tab">🎂 Bolos e Tortas</a>
         <a href="calzones.html" class="nav-tab">🥟 Calzones</a>
     </div>
 </header>
-
-<section class="section carousel-section">
-<h2>🔥 Novidades e Promoções</h2>
-<div class="carousel-wrapper">
-    <button class="carousel-btn prev" onclick="moveCarousel(-1)">
-        <i class="fas fa-chevron-left"></i>
-    </button>
-
-    <div class="carousel-track" id="carouselTrack">
-        <div class="carousel-slide">
-            <span class="promo-badge">Novidade</span>
-            <span class="promo-icon">🍕</span>
-            <h3>Chegou a Calabresa Pro!</h3>
-            <p>
-                Uma combinação irresistível de calabresa, molho barbecue,
-                queijo, pimentão, cebola, tomate e molho de pizza.
-                Experimente essa novidade da Buxo Xêi!
-            </p>
-            <div class="promo-price">A partir de R$ 27,00</div>
-        </div>
-    </div>
-
-    <button class="carousel-btn next" onclick="moveCarousel(1)">
-        <i class="fas fa-chevron-right"></i>
-    </button>
-    <div class="carousel-dots" id="carouselDots"></div>
-</div>
-</section>
 
 <!-- PIZZAS SALGADAS -->
 <section class="section">
@@ -360,9 +254,9 @@ h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
     <p class="desc">Molho de tomate, cebola, tomate, muçarela, carne e orégano</p>
     <div class="sizes">
         <div class="size" data-size="Mini" data-price="12">Mini - R$12</div>
-        <div class="size" data-size="P" data-price="27">P - R$27</div>
-        <div class="size" data-size="M" data-price="32">M - R$32</div>
-        <div class="size" data-size="G" data-price="38">G - R$38</div>
+        <div class="size" data-size="P" data-price="28">P - R$28</div>
+        <div class="size" data-size="M" data-price="34">M - R$34</div>
+        <div class="size" data-size="G" data-price="40">G - R$40</div>
     </div>
     <div class="borda-options">
         <div class="borda" data-preco="0">Sem borda</div>
@@ -380,9 +274,9 @@ h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
     <p class="desc">Molho de tomate, cebola, tomate, muçarela, carne, catupiry e oregano</p>
     <div class="sizes">
         <div class="size" data-size="Mini" data-price="12">Mini - R$12</div>
-        <div class="size" data-size="P" data-price="27">P - R$27</div>
-        <div class="size" data-size="M" data-price="32">M - R$32</div>
-        <div class="size" data-size="G" data-price="38">G - R$38</div>
+        <div class="size" data-size="P" data-price="28">P - R$28</div>
+        <div class="size" data-size="M" data-price="34">M - R$34</div>
+        <div class="size" data-size="G" data-price="40">G - R$40</div>
     </div>
     <div class="borda-options">
         <div class="borda" data-preco="0">Sem borda</div>
@@ -400,9 +294,9 @@ h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
     <p class="desc">Molho de tomate, cebola, tomate, muçarela, carne, cheddar e oregano</p>
     <div class="sizes">
         <div class="size" data-size="Mini" data-price="12">Mini - R$12</div>
-        <div class="size" data-size="P" data-price="27">P - R$27</div>
-        <div class="size" data-size="M" data-price="32">M - R$32</div>
-        <div class="size" data-size="G" data-price="38">G - R$38</div>
+        <div class="size" data-size="P" data-price="28">P - R$28</div>
+        <div class="size" data-size="M" data-price="34">M - R$34</div>
+        <div class="size" data-size="G" data-price="40">G - R$40</div>
     </div>
     <div class="borda-options">
         <div class="borda" data-preco="0">Sem borda</div>
@@ -520,9 +414,9 @@ h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
     <p class="desc">Molho de tomate, cebola, tomate, muçarela, calabresa, bacon e oregano</p>
     <div class="sizes">
         <div class="size" data-size="Mini" data-price="12">Mini - R$12</div>
-        <div class="size" data-size="P" data-price="27">P - R$27</div>
-        <div class="size" data-size="M" data-price="32">M - R$32</div>
-        <div class="size" data-size="G" data-price="38">G - R$38</div>
+        <div class="size" data-size="P" data-price="28">P - R$28</div>
+        <div class="size" data-size="M" data-price="36">M - R$36</div>
+        <div class="size" data-size="G" data-price="42">G - R$42</div>
     </div>
     <div class="borda-options">
         <div class="borda" data-preco="0">Sem borda</div>
@@ -560,9 +454,9 @@ h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
     <p class="desc">Calabresa, molho barbecue, queijo, pimentão, cebola, tomate e molho de pizza</p>
     <div class="sizes">
         <div class="size" data-size="Mini" data-price="12">Mini - R$12</div>
-        <div class="size" data-size="P" data-price="27">P - R$27</div>
+        <div class="size" data-size="P" data-price="28">P - R$28</div>
         <div class="size" data-size="M" data-price="36">M - R$36</div>
-        <div class="size" data-size="G" data-price="40">G - R$40</div>
+        <div class="size" data-size="G" data-price="42">G - R$42</div>
     </div>
     <div class="borda-options">
         <div class="borda" data-preco="0">Sem borda</div>
@@ -580,9 +474,9 @@ h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
     <p class="desc">Molho de tomate, cebola, tomate, muçarela, queijo coalho, carne de sol e oregano</p>
     <div class="sizes">
         <div class="size" data-size="Mini" data-price="12">Mini - R$12</div>
-        <div class="size" data-size="P" data-price="27">P - R$27</div>
+        <div class="size" data-size="P" data-price="28">P - R$28</div>
         <div class="size" data-size="M" data-price="36">M - R$36</div>
-        <div class="size" data-size="G" data-price="40">G - R$40</div>
+        <div class="size" data-size="G" data-price="42">G - R$42</div>
     </div>
     <div class="borda-options">
         <div class="borda" data-preco="0">Sem borda</div>
@@ -600,9 +494,9 @@ h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
     <p class="desc">Molho de tomate, cebola, tomate, muçarela, carne de sol, bacon e oregano</p>
     <div class="sizes">
         <div class="size" data-size="Mini" data-price="12">Mini - R$12</div>
-        <div class="size" data-size="P" data-price="27">P - R$27</div>
+        <div class="size" data-size="P" data-price="28">P - R$28</div>
         <div class="size" data-size="M" data-price="36">M - R$36</div>
-        <div class="size" data-size="G" data-price="40">G - R$40</div>
+        <div class="size" data-size="G" data-price="42">G - R$42</div>
     </div>
     <div class="borda-options">
         <div class="borda" data-preco="0">Sem borda</div>
@@ -620,9 +514,9 @@ h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
     <p class="desc">Molho de tomate, cebola, tomate, muçarela, frango, milho, bacon e oregano</p>
     <div class="sizes">
         <div class="size" data-size="Mini" data-price="12">Mini - R$12</div>
-        <div class="size" data-size="P" data-price="27">P - R$27</div>
+        <div class="size" data-size="P" data-price="28">P - R$28</div>
         <div class="size" data-size="M" data-price="36">M - R$36</div>
-        <div class="size" data-size="G" data-price="40">G - R$40</div>
+        <div class="size" data-size="G" data-price="42">G - R$42</div>
     </div>
     <div class="borda-options">
         <div class="borda" data-preco="0">Sem borda</div>
@@ -645,9 +539,9 @@ h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
     <p class="desc">Chocolate preto, branco e leite condensado</p>
     <div class="sizes">
         <div class="size" data-size="Mini" data-price="12">Mini - R$12</div>
-        <div class="size" data-size="P" data-price="27">P - R$27</div>
+        <div class="size" data-size="P" data-price="28">P - R$28</div>
         <div class="size" data-size="M" data-price="36">M - R$36</div>
-        <div class="size" data-size="G" data-price="40">G - R$40</div>
+        <div class="size" data-size="G" data-price="42">G - R$42</div>
     </div>
     <div class="borda-options">
         <div class="borda" data-preco="0">Sem borda</div>
@@ -662,9 +556,9 @@ h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
     <p class="desc">Chocolate ao leite</p>
     <div class="sizes">
         <div class="size" data-size="Mini" data-price="12">Mini - R$12</div>
-        <div class="size" data-size="P" data-price="27">P - R$27</div>
+        <div class="size" data-size="P" data-price="28">P - R$28</div>
         <div class="size" data-size="M" data-price="36">M - R$36</div>
-        <div class="size" data-size="G" data-price="40">G - R$40</div>
+        <div class="size" data-size="G" data-price="42">G - R$42</div>
     </div>
     <div class="borda-options">
         <div class="borda" data-preco="0">Sem borda</div>
@@ -679,9 +573,9 @@ h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
     <p class="desc">Chocolate e leite condensado</p>
     <div class="sizes">
         <div class="size" data-size="Mini" data-price="12">Mini - R$12</div>
-        <div class="size" data-size="P" data-price="27">P - R$27</div>
+        <div class="size" data-size="P" data-price="28">P - R$28</div>
         <div class="size" data-size="M" data-price="36">M - R$36</div>
-        <div class="size" data-size="G" data-price="40">G - R$40</div>
+        <div class="size" data-size="G" data-price="42">G - R$42</div>
     </div>
     <div class="borda-options">
         <div class="borda" data-preco="0">Sem borda</div>
@@ -783,7 +677,17 @@ document.querySelectorAll('.menu-item').forEach(item => {
     if (!tamanhoG) return;
 
     const precoG = parseFloat(tamanhoG.dataset.price);
-    const precoGG = precoG === 38 ? 50 : 55;
+    // Lógica atualizada para os novos preços
+    let precoGG;
+    if (precoG === 40) {
+        precoGG = 52; // Carne e variantes
+    } else if (precoG === 42) {
+        precoGG = 55; // Grega, Calabresa Pro, Nordestina, etc.
+    } else if (precoG === 38) {
+        precoGG = 50;
+    } else {
+        precoGG = 55;
+    }
 
     const tamanhoGG = document.createElement('div');
     tamanhoGG.className = 'size';
@@ -860,7 +764,7 @@ document.querySelectorAll('.menu-item').forEach(item => {
                 type: 'inteira'
             });
 
-            showToast(`\( {name} ( \){size}) adicionado ao carrinho`);
+            showToast(`${name} (${size}) adicionado ao carrinho`);
             saveCart();
             updateCart();
             recalculateDiscount();
@@ -1096,42 +1000,6 @@ function checkout() {
     updateCart();
     toggleCart();
 }
-
-/* CARROSSEL */
-let currentSlide = 0;
-const track = document.getElementById('carouselTrack');
-const slides = document.querySelectorAll('.carousel-slide');
-const totalSlides = slides.length;
-const dotsContainer = document.getElementById('carouselDots');
-
-for (let i = 0; i < totalSlides; i++) {
-    const dot = document.createElement('div');
-    dot.classList.add('dot');
-    if (i === 0) dot.classList.add('active');
-    dot.addEventListener('click', () => goToSlide(i));
-    dotsContainer.appendChild(dot);
-}
-
-function updateCarousel() {
-    track.style.transform = `translateX(-${currentSlide * 100}%)`;
-    document.querySelectorAll('.dot').forEach((dot, i) => {
-        dot.classList.toggle('active', i === currentSlide);
-    });
-}
-
-function moveCarousel(direction) {
-    currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
-    updateCarousel();
-}
-
-function goToSlide(index) {
-    currentSlide = index;
-    updateCarousel();
-}
-
-setInterval(() => {
-    moveCarousel(1);
-}, 5000);
 
 updateCart();
 </script>
